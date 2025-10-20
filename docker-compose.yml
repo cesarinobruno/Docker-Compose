@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+    nginx:
+        image: nginx:latest
+        container_name: nginx1
+        ports:
+        - 9090:80
+        networks:
+            - lanbruno
+        volumes:
+            - /home/bruno-cesarino/Documentos/projetos/pasta-docker:app/volumebruno
+    nginx2:
+        image: nginx:latest
+        container_name: nginx2
+        ports:
+        - 9091:80
+        networks:
+            - lanbruno
+        volumes:
+            - /home/bruno-cesarino/Documentos/projetos/pasta-docker:app/volumebruno
+networks:
+    lanbruno:
+         name: lanbruno
+         driver: bridge
